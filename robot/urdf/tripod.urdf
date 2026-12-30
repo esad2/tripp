@@ -1,0 +1,339 @@
+<?xml version="1.0"?>
+<!-- Exported by SolidCraft; units: m, kg, rad -->
+<robot name="tripod">
+  <link name="base_link">
+  </link>
+  <link name="Body">
+    <inertial>
+      <origin xyz="0.0017039066876915379 -1.2318978299777876e-17 0.19197031702591094" rpy="0 0 0"/>
+      <mass value="0.720983833307134"/>
+      <inertia ixx="0.0026728807975016835" ixy="1.4210854715202003e-20" ixz="-1.4246330977026943e-5" iyy="0.002376133163193877" iyz="0" izz="0.002061416829640631"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/tripod-Body.stl"/></geometry>
+      <material name="Body_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/tripod-Body.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Hip_BL">
+    <inertial>
+      <origin xyz="0.006118490370698247 0.002472030572281955 -0.016861098328044017" rpy="0 0 0"/>
+      <mass value="0.06735006928217274"/>
+      <inertia ixx="1.1130676544849945e-5" ixy="-2.6492473361827433e-6" ixz="8.353404499919537e-8" iyy="1.6617428395542232e-5" iyz="3.3749944929770076e-8" izz="1.8119020230490162e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.04821356043747295 -0.01947954285762743 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_BL.stl"/></geometry>
+      <material name="Hip_BL_color"><color rgba="0.22745098173618317 0.25882354378700256 0.3137255012989044 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04821356043747295 -0.01947954285762743 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_BL.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Hip_BR">
+    <inertial>
+      <origin xyz="-0.0061184903706982385 0.002472030572281962 -0.01686109832804402" rpy="0 0 0"/>
+      <mass value="0.06735006928217274"/>
+      <inertia ixx="1.1130676544849935e-5" ixy="2.6492473361827416e-6" ixz="-8.35340449991954e-8" iyy="1.6617428395542232e-5" iyz="3.3749944929769124e-8" izz="1.8119020230490156e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.04821356043747295 -0.01947954285762743 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_BR.stl"/></geometry>
+      <material name="Hip_BR_color"><color rgba="0.22745098173618317 0.25882354378700256 0.3137255012989044 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.04821356043747295 -0.01947954285762743 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_BR.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Hip_F">
+    <inertial>
+      <origin xyz="4.60184409376053e-19 -0.0065990044375363035 -0.01686109832804402" rpy="0 0 0"/>
+      <mass value="0.06735006928217273"/>
+      <inertia ixx="1.7687793798083992e-5" ixy="-1.2127404917493245e-23" ixz="4.9561847398415933e-23" iyy="1.0060311142308187e-5" iyz="-9.009436972802395e-8" izz="1.8119020230490156e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.052000000000000005 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_F.stl"/></geometry>
+      <material name="Hip_F_color"><color rgba="0.22745098173618317 0.25882354378700256 0.3137255012989044 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.052000000000000005 -0.127" rpy="0 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Hip_F.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Upper_arm_L">
+    <inertial>
+      <origin xyz="-0.01346430667065375 -4.230356671473744e-18 -0.018327333672457133" rpy="0 0 0"/>
+      <mass value="0.09866745682789943"/>
+      <inertia ixx="1.882751882152877e-5" ixy="6.246198713568845e-21" ixz="-9.471086326045853e-7" iyy="3.801735494750795e-5" iyz="-7.487366172083616e-23" izz="4.317581636482017e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.23 0 0.077" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Upper_arm_L.stl"/></geometry>
+      <material name="Upper_arm_L_color"><color rgba="1 0.5411764979362488 0.2980392277240753 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23 0 0.077" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Upper_arm_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Upper_arm_R">
+    <inertial>
+      <origin xyz="-0.013464306670653755 -3.849542078165958e-18 0.018327333672457133" rpy="0 0 0"/>
+      <mass value="0.0986674568278994"/>
+      <inertia ixx="1.882751882152877e-5" ixy="5.0272471667290576e-21" ixz="9.471086326045838e-7" iyy="3.801735494750792e-5" iyz="3.3281654244795436e-22" izz="4.3175816364820165e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.23 0 -0.077" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Upper_arm_R.stl"/></geometry>
+      <material name="Upper_arm_R_color"><color rgba="1 0.5411764979362488 0.2980392277240753 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23 0 -0.077" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Upper_arm_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Thigh_BL">
+    <inertial>
+      <origin xyz="-0.014300484112722297 -0.03929025718697407 9.26064364668642e-18" rpy="0 0 0"/>
+      <mass value="0.09173917834832135"/>
+      <inertia ixx="4.37467195571032e-5" ixy="-9.192622116655704e-6" ixz="-1.0918315455444494e-20" iyy="2.183603869133238e-5" iyz="-2.8970588811837546e-20" izz="3.9842133525425325e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.11 0.074 -3.552713678800501e-18" rpy="1.5707963267948966 -1.1868238913561442 1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_BL.stl"/></geometry>
+      <material name="Thigh_BL_color"><color rgba="1 0.5411764979362488 0.2980392277240753 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.11 0.074 -3.552713678800501e-18" rpy="1.5707963267948966 -1.1868238913561442 1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_BL.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Thigh_BR">
+    <inertial>
+      <origin xyz="0.014300484112722297 0.03929025718697408 1.0658141036401503e-17" rpy="0 0 0"/>
+      <mass value="0.09173917834832135"/>
+      <inertia ixx="4.3746719557103217e-5" ixy="-9.19262211665571e-6" ixz="-1.1102230246251565e-22" iyy="2.1836038691332377e-5" iyz="1.3322676295501879e-21" izz="3.984213352542534e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.11 -0.074 3.552713678800501e-18" rpy="1.5707963267948966 1.1868238913561442 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_BR.stl"/></geometry>
+      <material name="Thigh_BR_color"><color rgba="1 0.5411764979362488 0.2980392277240753 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.11 -0.074 3.552713678800501e-18" rpy="1.5707963267948966 1.1868238913561442 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_BR.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Thigh_F">
+    <inertial>
+      <origin xyz="-0.014300484112722295 -0.03929025718697408 7.675661393557725e-18" rpy="0 0 0"/>
+      <mass value="0.09173917834832138"/>
+      <inertia ixx="4.3746719557103217e-5" ixy="-9.192622116655704e-6" ixz="-5.0034385192248194e-21" iyy="2.183603869133239e-5" iyz="-1.3866916175664535e-20" izz="3.9842133525425325e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.11 0.074 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_F.stl"/></geometry>
+      <material name="Thigh_F_color"><color rgba="1 0.5411764979362488 0.2980392277240753 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.11 0.074 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Thigh_F.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Forearm_L">
+    <inertial>
+      <origin xyz="-0.028215673028945207 0 3.1311022716882706e-4" rpy="0 0 0"/>
+      <mass value="0.03828015078960395"/>
+      <inertia ixx="7.965710443113262e-6" ixy="5.892712084433549e-22" ixz="8.313594792167425e-8" iyy="1.5646589167712385e-5" iyz="2.294647402347426e-22" izz="1.1115265562950107e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.192 0.096 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/tripod-Forearm_L.stl"/></geometry>
+      <material name="Forearm_L_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.192 0.096 0" rpy="0 -1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/tripod-Forearm_L.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Forearm_R">
+    <inertial>
+      <origin xyz="0.02821567302894521 0 -3.131102271688253e-4" rpy="0 0 0"/>
+      <mass value="0.03828015078960396"/>
+      <inertia ixx="7.965710443113267e-6" ixy="-1.2079178288880903e-21" ixz="8.31359479216758e-8" iyy="1.564658916771239e-5" iyz="-6.357205528417601e-22" izz="1.1115265562950112e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.192 -0.096 0" rpy="0 1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/tripod-Forearm_R.stl"/></geometry>
+      <material name="Forearm_R_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.192 -0.096 0" rpy="0 1.5707963267948966 -3.141592653589793"/>
+      <geometry><mesh filename="meshes/tripod-Forearm_R.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shin_BL">
+    <inertial>
+      <origin xyz="-0.03768031914838206 -0.0049857748952400974 1.7599544079175248e-17" rpy="0 0 0"/>
+      <mass value="0.05147585204611536"/>
+      <inertia ixx="9.762227327531903e-6" ixy="-3.377927604653502e-6" ixz="-2.856995954126722e-20" iyy="3.484417588075081e-5" iyz="-2.7319181635601096e-21" izz="3.022135108572125e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.08742667054050587 0.13601971297186996 0" rpy="1.5707963267948966 -1.1868238913561442 1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_BL.stl"/></geometry>
+      <material name="Shin_BL_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08742667054050587 0.13601971297186996 0" rpy="1.5707963267948966 -1.1868238913561442 1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_BL.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shin_BR">
+    <inertial>
+      <origin xyz="0.03768031914838207 0.004985774895240072 5.8665146930584164e-18" rpy="0 0 0"/>
+      <mass value="0.05147585204611538"/>
+      <inertia ixx="9.762227327531891e-6" ixy="-3.3779276046535127e-6" ixz="9.044275322007502e-21" iyy="3.4844175880750794e-5" iyz="2.0948772807868718e-21" izz="3.0221351085721236e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.08742667054050587 -0.13601971297186996 0" rpy="1.5707963267948966 1.1868238913561442 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_BR.stl"/></geometry>
+      <material name="Shin_BR_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.08742667054050587 -0.13601971297186996 0" rpy="1.5707963267948966 1.1868238913561442 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_BR.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="Shin_F">
+    <inertial>
+      <origin xyz="-0.03768031914838206 -0.004985774895240074 1.3105488905730445e-17" rpy="0 0 0"/>
+      <mass value="0.05147585204611538"/>
+      <inertia ixx="9.762227327531911e-6" ixy="-3.377927604653506e-6" ixz="-1.742832381629934e-20" iyy="3.484417588075082e-5" iyz="-2.3785356437120858e-21" izz="3.0221351085721273e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.08742667054050587 0.13601971297186996 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_F.stl"/></geometry>
+      <material name="Shin_F_color"><color rgba="1 0.9529411792755127 0.8745098114013672 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08742667054050587 0.13601971297186996 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+      <geometry><mesh filename="meshes/tripod-Shin_F.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="Body_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="Body"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="BL_hip_yaw" type="revolute">
+    <parent link="Body"/>
+    <child link="Hip_BL"/>
+    <origin xyz="-0.01947954285762743 0.04821356043747295 0.127" rpy="0 0 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="BR_hip_yaw" type="revolute">
+    <parent link="Body"/>
+    <child link="Hip_BR"/>
+    <origin xyz="-0.01947954285762743 -0.04821356043747295 0.127" rpy="0 0 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="F_hip_yaw" type="revolute">
+    <parent link="Body"/>
+    <child link="Hip_F"/>
+    <origin xyz="0.052000000000000005 0 0.127" rpy="0 0 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="L_shoulder" type="revolute">
+    <parent link="Body"/>
+    <child link="Upper_arm_L"/>
+    <origin xyz="0 0.077 0.23" rpy="0 -1.5707963267948966 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="3.3161255787892263" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="R_shoulder" type="revolute">
+    <parent link="Body"/>
+    <child link="Upper_arm_R"/>
+    <origin xyz="0 -0.077 0.23" rpy="0 -1.5707963267948966 1.5707963267948966"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0471975511965976" upper="3.3161255787892263" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="BL_hip_pitch" type="revolute">
+    <parent link="Hip_BL"/>
+    <child link="Thigh_BL"/>
+    <origin xyz="0.020398044800469323 0.008241345055150064 -0.017" rpy="0 -1.5707963267948966 1.9547687622336491"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.8726646259971648" upper="0.6108652381980153" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="BR_hip_pitch" type="revolute">
+    <parent link="Hip_BR"/>
+    <child link="Thigh_BR"/>
+    <origin xyz="-0.020398044800469323 0.008241345055150064 -0.017" rpy="0 1.5707963267948966 1.1868238913561442"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.8726646259971648" upper="0.6108652381980153" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="F_hip_pitch" type="revolute">
+    <parent link="Hip_F"/>
+    <child link="Thigh_F"/>
+    <origin xyz="0 -0.022 -0.017" rpy="0 -1.5707963267948966 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.8726646259971648" upper="0.6108652381980153" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="L_elbow" type="revolute">
+    <parent link="Upper_arm_L"/>
+    <child link="Forearm_L"/>
+    <origin xyz="-0.038 0 -0.019" rpy="1.5707963267948966 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.05235987755982989" upper="2.007128639793479" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="R_elbow" type="revolute">
+    <parent link="Upper_arm_R"/>
+    <child link="Forearm_R"/>
+    <origin xyz="-0.038 0 0.019" rpy="1.5707963267948966 0 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.05235987755982989" upper="2.007128639793479" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="BL_knee" type="revolute">
+    <parent link="Thigh_BL"/>
+    <child link="Shin_BL"/>
+    <origin xyz="-0.022573329459494133 -0.06201971297186995 -3.552713678800501e-18" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.7853981633974483" upper="1.0471975511965976" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="BR_knee" type="revolute">
+    <parent link="Thigh_BR"/>
+    <child link="Shin_BR"/>
+    <origin xyz="0.022573329459494133 0.06201971297186995 3.552713678800501e-18" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.7853981633974483" upper="1.0471975511965976" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+  <joint name="F_knee" type="revolute">
+    <parent link="Thigh_F"/>
+    <child link="Shin_F"/>
+    <origin xyz="-0.022573329459494133 -0.06201971297186995 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.7853981633974483" upper="1.0471975511965976" effort="2.94" velocity="4.71"/>
+    <dynamics damping="0.6" friction="0.05"/>
+  </joint>
+</robot>

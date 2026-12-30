@@ -1,0 +1,142 @@
+<mujoco model="tripod">
+  <!-- Three-legged, two-armed robot. Zero pose = the standing pose it was designed in. Motors: 13x Feetech STS3215 (12 V).
+       Actuator control = target joint angle in radians. Motor gains, damping, friction and armature are estimates. -->
+  <compiler angle="degree"  autolimits="true"/>
+  <option timestep="0.004" integrator="Euler" iterations="10" ls_iterations="20"><flag eulerdamp="disable"/></option>
+  <default>
+    <joint type="hinge" damping="0.6" frictionloss="0.05" armature="0.028"/>
+    <position kp="20" forcerange="-2.94 2.94" inheritrange="1"/>
+    <default class="vis"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="col"><geom group="3" mass="0" contype="2" conaffinity="3"/></default>
+    <default class="foot"><geom group="3" mass="0" contype="2" conaffinity="3" condim="3" solref="0.01 1"/></default>
+  </default>
+  <asset>
+  </asset>
+  <statistic center="0 0 .16" extent=".45"/>
+  <visual><headlight diffuse=".45 .45 .45" ambient=".35 .35 .35" specular=".1 .1 .1"/><map znear="0.02" shadowclip="2"/></visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".45 .55 .68" rgb2=".10 .12 .16" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" mark="edge" rgb1=".20 .24 .31" rgb2=".25 .30 .38" markrgb=".42 .5 .62" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .05" material="grid" contype="1" conaffinity="0" priority="1" condim="3" friction="0.8"/>
+    <body name="Body" pos="0 0 0">
+      <freejoint name="root"/>
+      <site name="imu" pos="0 0 .18"/>
+      <light mode="trackcom" pos=".5 -.5 1.5" dir="-.35 .35 -1" directional="true"/>
+      <camera name="track" mode="trackcom" pos=".75 -.5 .32" xyaxes=".55 .83 0 -.2 .13 .97"/>
+      <inertial pos="0.00170391 -1.2319e-17 0.19197" quat="0.999932 0 0.0116407 0" mass="0.720984" diaginertia="0.00267321 0.00237613 0.00206109"/>
+      <geom class="col" type="capsule" size=".074" fromto="0 0 .206 0 0 .230"/>
+      <geom class="col" type="cylinder" size=".07" fromto="0 0 .132 0 0 .206"/>
+      <body name="Hip_BL" pos="-0.0194795 0.0482136 0.127">
+        <joint name="BL_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="-0.00247203 0.00611849 -0.0168611" quat="0.582933 -0.397613 -0.589485 -0.393193" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <body name="Thigh_BL" pos="-0.00824135 0.020398 -0.017">
+          <joint name="BL_hip_pitch" axis="0.927184 0.374607 0" range="-50 35"/>
+          <inertial pos="-0.0147184 0.0364293 -0.0143005" quat="-0.475516 0.458064 0.679108 0.32074" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="col" type="capsule" size=".018" fromto="-0.00580825 0.0143759 -0.00564333 -0.0220713 0.0546285 -0.0214447"/>
+          <body name="Shin_BL" pos="-0.023233 0.0575037 -0.0225733">
+            <joint name="BL_knee" axis="0.927184 0.374607 0" range="-45 60"/>
+            <inertial pos="-0.0018677 0.00462273 -0.0376803" quat="0.827245 0.0367554 0.0544921 -0.557984" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="col" type="capsule" size=".009" fromto="-0.00093467 0.00231339 -0.0188567 -0.00317788 0.00786553 -0.0641127"/>
+            <geom name="foot_BL" class="foot" type="sphere" size=".012" pos="-0.00373868 0.00925356 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Hip_BR" pos="-0.0194795 -0.0482136 0.127">
+        <joint name="BR_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="-0.00247203 -0.00611849 -0.0168611" quat="-0.397613 0.582933 0.393193 0.589485" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <body name="Thigh_BR" pos="-0.00824135 -0.020398 -0.017">
+          <joint name="BR_hip_pitch" axis="-0.927184 0.374607 0" range="-50 35"/>
+          <inertial pos="-0.0147184 -0.0364293 -0.0143005" quat="0.679108 -0.32074 0.475516 0.458064" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="col" type="capsule" size=".018" fromto="-0.00580825 -0.0143759 -0.00564333 -0.0220713 -0.0546285 -0.0214447"/>
+          <body name="Shin_BR" pos="-0.023233 -0.0575037 -0.0225733">
+            <joint name="BR_knee" axis="-0.927184 0.374607 0" range="-45 60"/>
+            <inertial pos="-0.0018677 -0.00462273 -0.0376803" quat="-0.0544921 -0.557984 0.827245 -0.0367554" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="col" type="capsule" size=".009" fromto="-0.00093467 -0.00231339 -0.0188567 -0.00317788 -0.00786553 -0.0641127"/>
+            <geom name="foot_BR" class="foot" type="sphere" size=".012" pos="-0.00373868 -0.00925356 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Hip_F" pos="0.052 0 0.127">
+        <joint name="F_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="0.006599 -1.00509e-18 -0.0168611" quat="5.55112e-17 0.711048 -5.55112e-17 0.703144" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <body name="Thigh_F" pos="0.022 0 -0.017">
+          <joint name="F_hip_pitch" axis="-0 -1 0" range="-50 35"/>
+          <inertial pos="0.0392903 -2.44602e-17 -0.0143005" quat="1.11022e-16 0.819152 -2.77556e-17 0.573576" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="col" type="capsule" size=".018" fromto="0.0155049 0 -0.00564333 0.0589187 0 -0.0214447"/>
+          <body name="Shin_F" pos="0.0620197 0 -0.0225733">
+            <joint name="F_knee" axis="-0 -1 0" range="-45 60"/>
+            <inertial pos="0.00498577 -4.62477e-17 -0.0376803" quat="1.11022e-16 -0.0657294 1.11022e-16 0.997837" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="col" type="capsule" size=".009" fromto="0.00249507 0 -0.0188567 0.00848324 0 -0.0641127"/>
+            <geom name="foot_F" class="foot" type="sphere" size=".012" pos="0.00998029 0 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Upper_arm_L" pos="0 0.077 0.23">
+        <joint name="L_shoulder" axis="0 -1 0" range="-60 190"/>
+        <inertial pos="8.29984e-18 0.0183273 -0.0134643" quat="0.706974 0.0137241 0.0137241 -0.706974" mass="0.0986675" diaginertia="4.32126e-05 3.80174e-05 1.87907e-05"/>
+        <geom class="col" type="capsule" size=".018" fromto="0 0.019 -0.001 0 0.019 -0.038"/>
+        <body name="Forearm_L" pos="0 0.019 -0.038">
+          <joint name="L_elbow" axis="1 0 0" range="-3 115"/>
+          <inertial pos="0.00031311 -1.38778e-17 -0.0282157" quat="0.707045 0.0093235 -0.0093235 -0.707045" mass="0.0382802" diaginertia="1.56466e-05 1.11175e-05 7.96352e-06"/>
+          <geom class="col" type="capsule" size=".014" fromto="0 0 -0.022 0 0 -0.044"/>
+        </body>
+      </body>
+      <body name="Upper_arm_R" pos="0 -0.077 0.23">
+        <joint name="R_shoulder" axis="0 -1 0" range="-60 190"/>
+        <inertial pos="-2.19943e-19 -0.0183273 -0.0134643" quat="0.706974 -0.0137241 -0.0137241 -0.706974" mass="0.0986675" diaginertia="4.32126e-05 3.80174e-05 1.87907e-05"/>
+        <geom class="col" type="capsule" size=".018" fromto="0 -0.019 -0.001 0 -0.019 -0.038"/>
+        <body name="Forearm_R" pos="0 -0.019 -0.038">
+          <joint name="R_elbow" axis="-1 0 0" range="-3 115"/>
+          <inertial pos="0.00031311 0 -0.0282157" quat="-0.0093235 0.707045 -0.707045 0.0093235" mass="0.0382802" diaginertia="1.56466e-05 1.11175e-05 7.96352e-06"/>
+          <geom class="col" type="capsule" size=".014" fromto="0 0 -0.022 0 0 -0.044"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  
+  <actuator>
+    <position name="BL_hip_yaw" joint="BL_hip_yaw"/>
+    <position name="BL_hip_pitch" joint="BL_hip_pitch"/>
+    <position name="BL_knee" joint="BL_knee"/>
+    <position name="BR_hip_yaw" joint="BR_hip_yaw"/>
+    <position name="BR_hip_pitch" joint="BR_hip_pitch"/>
+    <position name="BR_knee" joint="BR_knee"/>
+    <position name="F_hip_yaw" joint="F_hip_yaw"/>
+    <position name="F_hip_pitch" joint="F_hip_pitch"/>
+    <position name="F_knee" joint="F_knee"/>
+    <position name="L_shoulder" joint="L_shoulder"/>
+    <position name="L_elbow" joint="L_elbow"/>
+    <position name="R_shoulder" joint="R_shoulder"/>
+    <position name="R_elbow" joint="R_elbow"/>
+  </actuator>
+  <contact><exclude body1="Body" body2="Thigh_BL"/><exclude body1="Body" body2="Thigh_BR"/><exclude body1="Body" body2="Thigh_F"/><exclude body1="Body" body2="Upper_arm_L"/><exclude body1="Body" body2="Upper_arm_R"/></contact>
+  
+  <sensor>
+    <gyro name="gyro" site="imu"/><velocimeter name="local_linvel" site="imu"/>
+    <framezaxis name="upvector" objtype="site" objname="imu"/>
+    <framelinvel name="BL_vel" objtype="geom" objname="foot_BL"/><contact name="BL_floor_found" geom1="foot_BL" geom2="floor" reduce="mindist" num="1" data="found"/>
+    <framelinvel name="BR_vel" objtype="geom" objname="foot_BR"/><contact name="BR_floor_found" geom1="foot_BR" geom2="floor" reduce="mindist" num="1" data="found"/>
+    <framelinvel name="F_vel" objtype="geom" objname="foot_F"/><contact name="F_floor_found" geom1="foot_F" geom2="floor" reduce="mindist" num="1" data="found"/>
+    <framezaxis name="down" objtype="xbody" objname="world" reftype="site" refname="imu"/>
+    <framepos name="BL_pos" objtype="geom" objname="foot_BL"/>
+    <framepos name="BR_pos" objtype="geom" objname="foot_BR"/>
+    <framepos name="F_pos" objtype="geom" objname="foot_F"/>
+    <actuatorfrc name="BL_hip_yaw_f" actuator="BL_hip_yaw"/>
+    <actuatorfrc name="BL_hip_pitch_f" actuator="BL_hip_pitch"/>
+    <actuatorfrc name="BL_knee_f" actuator="BL_knee"/>
+    <actuatorfrc name="BR_hip_yaw_f" actuator="BR_hip_yaw"/>
+    <actuatorfrc name="BR_hip_pitch_f" actuator="BR_hip_pitch"/>
+    <actuatorfrc name="BR_knee_f" actuator="BR_knee"/>
+    <actuatorfrc name="F_hip_yaw_f" actuator="F_hip_yaw"/>
+    <actuatorfrc name="F_hip_pitch_f" actuator="F_hip_pitch"/>
+    <actuatorfrc name="F_knee_f" actuator="F_knee"/>
+    <actuatorfrc name="L_shoulder_f" actuator="L_shoulder"/>
+    <actuatorfrc name="L_elbow_f" actuator="L_elbow"/>
+    <actuatorfrc name="R_shoulder_f" actuator="R_shoulder"/>
+    <actuatorfrc name="R_elbow_f" actuator="R_elbow"/>
+  </sensor>
+  <keyframe><key name="home" qpos="0 0 0.001 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></keyframe>
+</mujoco>

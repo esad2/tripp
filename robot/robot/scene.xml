@@ -1,0 +1,11 @@
+<mujoco model="tripod scene">
+  <include file="tripod.xml"/>
+  <statistic center="0 0 .16" extent=".45"/>
+  <visual><headlight diffuse=".45 .45 .45" ambient=".35 .35 .35" specular=".1 .1 .1"/><global offwidth="1400" offheight="1000" azimuth="150" elevation="-15"/><quality shadowsize="4096"/></visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".93 .95 .98" rgb2=".75 .82 .9" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".80 .84 .88" rgb2=".74 .79 .84" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="10 10" texuniform="true"/>
+  </asset>
+  <worldbody><light pos=".6 -.6 1.6" dir="-.35 .35 -1" directional="true" castshadow="true"/><geom name="floor" type="plane" size="5 5 .05" material="grid" friction="1"/></worldbody>
+</mujoco>

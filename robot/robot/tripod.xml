@@ -1,0 +1,250 @@
+<mujoco model="tripod">
+  <!-- Three-legged, two-armed robot. Zero pose = the standing pose it was designed in. Motors: 13x Feetech STS3215 (12 V).
+       Actuator control = target joint angle in radians. Motor gains, damping, friction and armature are estimates. -->
+  <compiler angle="degree" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <default>
+    <joint type="hinge" damping="0.6" frictionloss="0.05" armature="0.028"/>
+    <position kp="20" forcerange="-2.94 2.94" inheritrange="1"/>
+    <default class="vis"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="col"><geom group="3" mass="0" friction="0.6"/></default>
+    <default class="foot"><geom group="3" mass="0" friction="1 0.02 0.001" condim="4" solref="0.006 1"/></default>
+  </default>
+  <asset>
+    <mesh name="Shell" file="Shell.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Visor" file="Visor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Eye_L" file="Eye_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Cheek_L" file="Cheek_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Eye_R" file="Eye_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Cheek_R" file="Cheek_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Smile" file="Smile.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Antenna" file="Antenna.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Antenna_ball" file="Antenna_ball.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Battery" file="Battery.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Electronics" file="Electronics.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BL_horn_B" file="Servo_yaw_BL_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BL_horn_A" file="Servo_yaw_BL_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BL" file="Servo_yaw_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Hip_bracket_BL" file="Hip_bracket_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BL_horn_B" file="Servo_hip_BL_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BL_horn_A" file="Servo_hip_BL_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BL" file="Servo_hip_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Thigh_shell_BL" file="Thigh_shell_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BL_horn_B" file="Servo_knee_BL_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BL_horn_A" file="Servo_knee_BL_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BL" file="Servo_knee_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Shin_shell_BL" file="Shin_shell_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Foot_BL" file="Foot_BL.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BR_horn_B" file="Servo_yaw_BR_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BR_horn_A" file="Servo_yaw_BR_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_BR" file="Servo_yaw_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Hip_bracket_BR" file="Hip_bracket_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BR_horn_B" file="Servo_hip_BR_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BR_horn_A" file="Servo_hip_BR_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_BR" file="Servo_hip_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Thigh_shell_BR" file="Thigh_shell_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BR_horn_B" file="Servo_knee_BR_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BR_horn_A" file="Servo_knee_BR_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_BR" file="Servo_knee_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Shin_shell_BR" file="Shin_shell_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Foot_BR" file="Foot_BR.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_F_horn_B" file="Servo_yaw_F_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_F_horn_A" file="Servo_yaw_F_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_yaw_F" file="Servo_yaw_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Hip_bracket_F" file="Hip_bracket_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_F_horn_B" file="Servo_hip_F_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_F_horn_A" file="Servo_hip_F_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_hip_F" file="Servo_hip_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Thigh_shell_F" file="Thigh_shell_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_F_horn_B" file="Servo_knee_F_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_F_horn_A" file="Servo_knee_F_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_knee_F" file="Servo_knee_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Shin_shell_F" file="Shin_shell_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Foot_F" file="Foot_F.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_L_horn_B" file="Servo_shoulder_L_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_L_horn_A" file="Servo_shoulder_L_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_L" file="Servo_shoulder_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Upper_arm_shell_L" file="Upper_arm_shell_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_L_horn_B" file="Servo_elbow_L_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_L_horn_A" file="Servo_elbow_L_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_L" file="Servo_elbow_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Forearm_shell_L" file="Forearm_shell_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Hand_L" file="Hand_L.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_R_horn_B" file="Servo_shoulder_R_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_R_horn_A" file="Servo_shoulder_R_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_shoulder_R" file="Servo_shoulder_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Upper_arm_shell_R" file="Upper_arm_shell_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_R_horn_B" file="Servo_elbow_R_horn_B.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_R_horn_A" file="Servo_elbow_R_horn_A.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Servo_elbow_R" file="Servo_elbow_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Forearm_shell_R" file="Forearm_shell_R.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="Hand_R" file="Hand_R.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="Body" pos="0 0 0">
+      <freejoint name="root"/>
+      <site name="imu" pos="0 0 .18"/>
+      <camera name="track" mode="trackcom" pos=".75 -.5 .32" xyaxes=".55 .83 0 -.2 .13 .97"/>
+      <inertial pos="0.00170391 -1.2319e-17 0.19197" quat="0.999932 0 0.0116407 0" mass="0.720984" diaginertia="0.00267321 0.00237613 0.00206109"/>
+      <geom class="vis" mesh="Shell" rgba="1 0.952941 0.87451 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Visor" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Eye_L" rgba="0.372549 0.94902 0.878431 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Cheek_L" rgba="1 0.560784 0.658824 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Eye_R" rgba="0.372549 0.94902 0.878431 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Cheek_R" rgba="1 0.560784 0.658824 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Smile" rgba="0.372549 0.94902 0.878431 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Antenna" rgba="0.227451 0.258824 0.313725 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Antenna_ball" rgba="1 0.541176 0.298039 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Battery" rgba="0.290196 0.435294 0.647059 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Electronics" rgba="0.184314 0.560784 0.356863 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BL_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BL_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BL" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BR_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BR_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_BR" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_F_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_F_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_yaw_F" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_L_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_L_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_L" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_R_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_R_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0 0"/>
+      <geom class="vis" mesh="Servo_shoulder_R" rgba="0.113725 0.141176 0.188235 1" pos="0 0 0"/>
+      <geom class="col" type="capsule" size=".074" fromto="0 0 .206 0 0 .230"/>
+      <geom class="col" type="cylinder" size=".07" fromto="0 0 .132 0 0 .206"/>
+      <body name="Hip_BL" pos="-0.0194795 0.0482136 0.127">
+        <joint name="BL_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="-0.00247203 0.00611849 -0.0168611" quat="0.582933 -0.397613 -0.589485 -0.393193" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <geom class="vis" mesh="Hip_bracket_BL" rgba="0.227451 0.258824 0.313725 1" pos="0.0194795 -0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BL_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0.0194795 -0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BL_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0.0194795 -0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BL" rgba="0.113725 0.141176 0.188235 1" pos="0.0194795 -0.0482136 -0.127"/>
+        <body name="Thigh_BL" pos="-0.00824135 0.020398 -0.017">
+          <joint name="BL_hip_pitch" axis="0.927184 0.374607 0" range="-50 35"/>
+          <inertial pos="-0.0147184 0.0364293 -0.0143005" quat="-0.475516 0.458064 0.679108 0.32074" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="vis" mesh="Thigh_shell_BL" rgba="1 0.541176 0.298039 1" pos="0.0277209 -0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BL_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0.0277209 -0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BL_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0.0277209 -0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BL" rgba="0.113725 0.141176 0.188235 1" pos="0.0277209 -0.0686116 -0.11"/>
+          <geom class="col" type="capsule" size=".018" fromto="-0.00580825 0.0143759 -0.00564333 -0.0220713 0.0546285 -0.0214447"/>
+          <body name="Shin_BL" pos="-0.023233 0.0575037 -0.0225733">
+            <joint name="BL_knee" axis="0.927184 0.374607 0" range="-45 60"/>
+            <inertial pos="-0.0018677 0.00462273 -0.0376803" quat="0.827245 0.0367554 0.0544921 -0.557984" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="vis" mesh="Shin_shell_BL" rgba="1 0.952941 0.87451 1" pos="0.0509539 -0.126115 -0.0874267"/>
+            <geom class="vis" mesh="Foot_BL" rgba="0.113725 0.141176 0.188235 1" pos="0.0509539 -0.126115 -0.0874267"/>
+            <geom class="col" type="capsule" size=".009" fromto="-0.00093467 0.00231339 -0.0188567 -0.00317788 0.00786553 -0.0641127"/>
+            <geom name="foot_BL" class="foot" type="sphere" size=".012" pos="-0.00373868 0.00925356 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Hip_BR" pos="-0.0194795 -0.0482136 0.127">
+        <joint name="BR_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="-0.00247203 -0.00611849 -0.0168611" quat="-0.397613 0.582933 0.393193 0.589485" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <geom class="vis" mesh="Hip_bracket_BR" rgba="0.227451 0.258824 0.313725 1" pos="0.0194795 0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BR_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0.0194795 0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BR_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0.0194795 0.0482136 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_BR" rgba="0.113725 0.141176 0.188235 1" pos="0.0194795 0.0482136 -0.127"/>
+        <body name="Thigh_BR" pos="-0.00824135 -0.020398 -0.017">
+          <joint name="BR_hip_pitch" axis="-0.927184 0.374607 0" range="-50 35"/>
+          <inertial pos="-0.0147184 -0.0364293 -0.0143005" quat="0.679108 -0.32074 0.475516 0.458064" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="vis" mesh="Thigh_shell_BR" rgba="1 0.541176 0.298039 1" pos="0.0277209 0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BR_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0.0277209 0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BR_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0.0277209 0.0686116 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_BR" rgba="0.113725 0.141176 0.188235 1" pos="0.0277209 0.0686116 -0.11"/>
+          <geom class="col" type="capsule" size=".018" fromto="-0.00580825 -0.0143759 -0.00564333 -0.0220713 -0.0546285 -0.0214447"/>
+          <body name="Shin_BR" pos="-0.023233 -0.0575037 -0.0225733">
+            <joint name="BR_knee" axis="-0.927184 0.374607 0" range="-45 60"/>
+            <inertial pos="-0.0018677 -0.00462273 -0.0376803" quat="-0.0544921 -0.557984 0.827245 -0.0367554" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="vis" mesh="Shin_shell_BR" rgba="1 0.952941 0.87451 1" pos="0.0509539 0.126115 -0.0874267"/>
+            <geom class="vis" mesh="Foot_BR" rgba="0.113725 0.141176 0.188235 1" pos="0.0509539 0.126115 -0.0874267"/>
+            <geom class="col" type="capsule" size=".009" fromto="-0.00093467 -0.00231339 -0.0188567 -0.00317788 -0.00786553 -0.0641127"/>
+            <geom name="foot_BR" class="foot" type="sphere" size=".012" pos="-0.00373868 -0.00925356 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Hip_F" pos="0.052 0 0.127">
+        <joint name="F_hip_yaw" axis="0 0 1" range="-25 25"/>
+        <inertial pos="0.006599 -1.00509e-18 -0.0168611" quat="5.55112e-17 0.711048 -5.55112e-17 0.703144" mass="0.0673501" diaginertia="1.812e-05 1.76878e-05 1.00593e-05"/>
+        <geom class="vis" mesh="Hip_bracket_F" rgba="0.227451 0.258824 0.313725 1" pos="-0.052 0 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_F_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="-0.052 0 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_F_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="-0.052 0 -0.127"/>
+        <geom class="vis" mesh="Servo_hip_F" rgba="0.113725 0.141176 0.188235 1" pos="-0.052 0 -0.127"/>
+        <body name="Thigh_F" pos="0.022 0 -0.017">
+          <joint name="F_hip_pitch" axis="-0 -1 0" range="-50 35"/>
+          <inertial pos="0.0392903 -2.44602e-17 -0.0143005" quat="1.11022e-16 0.819152 -2.77556e-17 0.573576" mass="0.0917392" diaginertia="4.70926e-05 3.98421e-05 1.84902e-05"/>
+          <geom class="vis" mesh="Thigh_shell_F" rgba="1 0.541176 0.298039 1" pos="-0.074 0 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_F_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="-0.074 0 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_F_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="-0.074 0 -0.11"/>
+          <geom class="vis" mesh="Servo_knee_F" rgba="0.113725 0.141176 0.188235 1" pos="-0.074 0 -0.11"/>
+          <geom class="col" type="capsule" size=".018" fromto="0.0155049 0 -0.00564333 0.0589187 0 -0.0214447"/>
+          <body name="Shin_F" pos="0.0620197 0 -0.0225733">
+            <joint name="F_knee" axis="-0 -1 0" range="-45 60"/>
+            <inertial pos="0.00498577 -4.62477e-17 -0.0376803" quat="1.11022e-16 -0.0657294 1.11022e-16 0.997837" mass="0.0514759" diaginertia="3.52911e-05 3.02214e-05 9.31527e-06"/>
+            <geom class="vis" mesh="Shin_shell_F" rgba="1 0.952941 0.87451 1" pos="-0.13602 0 -0.0874267"/>
+            <geom class="vis" mesh="Foot_F" rgba="0.113725 0.141176 0.188235 1" pos="-0.13602 0 -0.0874267"/>
+            <geom class="col" type="capsule" size=".009" fromto="0.00249507 0 -0.0188567 0.00848324 0 -0.0641127"/>
+            <geom name="foot_F" class="foot" type="sphere" size=".012" pos="0.00998029 0 -0.0754267"/>
+          </body>
+        </body>
+      </body>
+      <body name="Upper_arm_L" pos="0 0.077 0.23">
+        <joint name="L_shoulder" axis="0 -1 0" range="-60 190"/>
+        <inertial pos="8.29984e-18 0.0183273 -0.0134643" quat="0.706974 0.0137241 0.0137241 -0.706974" mass="0.0986675" diaginertia="4.32126e-05 3.80174e-05 1.87907e-05"/>
+        <geom class="vis" mesh="Upper_arm_shell_L" rgba="1 0.541176 0.298039 1" pos="0 -0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_L_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 -0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_L_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 -0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_L" rgba="0.113725 0.141176 0.188235 1" pos="0 -0.077 -0.23"/>
+        <geom class="col" type="capsule" size=".018" fromto="0 0.019 -0.001 0 0.019 -0.038"/>
+        <body name="Forearm_L" pos="0 0.019 -0.038">
+          <joint name="L_elbow" axis="1 0 0" range="-3 115"/>
+          <inertial pos="0.00031311 -1.38778e-17 -0.0282157" quat="0.707045 0.0093235 -0.0093235 -0.707045" mass="0.0382802" diaginertia="1.56466e-05 1.11175e-05 7.96352e-06"/>
+          <geom class="vis" mesh="Forearm_shell_L" rgba="1 0.952941 0.87451 1" pos="0 -0.096 -0.192"/>
+          <geom class="vis" mesh="Hand_L" rgba="1 0.541176 0.298039 1" pos="0 -0.096 -0.192"/>
+          <geom class="col" type="capsule" size=".014" fromto="0 0 -0.022 0 0 -0.044"/>
+        </body>
+      </body>
+      <body name="Upper_arm_R" pos="0 -0.077 0.23">
+        <joint name="R_shoulder" axis="0 -1 0" range="-60 190"/>
+        <inertial pos="-2.19943e-19 -0.0183273 -0.0134643" quat="0.706974 -0.0137241 -0.0137241 -0.706974" mass="0.0986675" diaginertia="4.32126e-05 3.80174e-05 1.87907e-05"/>
+        <geom class="vis" mesh="Upper_arm_shell_R" rgba="1 0.541176 0.298039 1" pos="0 0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_R_horn_B" rgba="0.788235 0.807843 0.839216 1" pos="0 0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_R_horn_A" rgba="0.788235 0.807843 0.839216 1" pos="0 0.077 -0.23"/>
+        <geom class="vis" mesh="Servo_elbow_R" rgba="0.113725 0.141176 0.188235 1" pos="0 0.077 -0.23"/>
+        <geom class="col" type="capsule" size=".018" fromto="0 -0.019 -0.001 0 -0.019 -0.038"/>
+        <body name="Forearm_R" pos="0 -0.019 -0.038">
+          <joint name="R_elbow" axis="-1 0 0" range="-3 115"/>
+          <inertial pos="0.00031311 0 -0.0282157" quat="-0.0093235 0.707045 -0.707045 0.0093235" mass="0.0382802" diaginertia="1.56466e-05 1.11175e-05 7.96352e-06"/>
+          <geom class="vis" mesh="Forearm_shell_R" rgba="1 0.952941 0.87451 1" pos="0 0.096 -0.192"/>
+          <geom class="vis" mesh="Hand_R" rgba="1 0.541176 0.298039 1" pos="0 0.096 -0.192"/>
+          <geom class="col" type="capsule" size=".014" fromto="0 0 -0.022 0 0 -0.044"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="Body" body2="Thigh_BL"/>
+    <exclude body1="Body" body2="Thigh_BR"/>
+    <exclude body1="Body" body2="Thigh_F"/>
+    <exclude body1="Body" body2="Upper_arm_L"/>
+    <exclude body1="Body" body2="Upper_arm_R"/>
+  </contact>
+  <actuator>
+    <position name="BL_hip_yaw" joint="BL_hip_yaw"/>
+    <position name="BL_hip_pitch" joint="BL_hip_pitch"/>
+    <position name="BL_knee" joint="BL_knee"/>
+    <position name="BR_hip_yaw" joint="BR_hip_yaw"/>
+    <position name="BR_hip_pitch" joint="BR_hip_pitch"/>
+    <position name="BR_knee" joint="BR_knee"/>
+    <position name="F_hip_yaw" joint="F_hip_yaw"/>
+    <position name="F_hip_pitch" joint="F_hip_pitch"/>
+    <position name="F_knee" joint="F_knee"/>
+    <position name="L_shoulder" joint="L_shoulder"/>
+    <position name="L_elbow" joint="L_elbow"/>
+    <position name="R_shoulder" joint="R_shoulder"/>
+    <position name="R_elbow" joint="R_elbow"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0 0 0.001 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 0 0 0 0 0"/></keyframe>
+  <sensor><framequat name="orientation" objtype="site" objname="imu"/><gyro name="gyro" site="imu"/><velocimeter name="velocity" site="imu"/></sensor>
+</mujoco>

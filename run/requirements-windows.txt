@@ -1,0 +1,4 @@
+mujoco==4.1.0
+numpy==2.6.0
+glfw==2.11.1
+msvc-runtime==14.51.36231
